@@ -163,7 +163,30 @@
                     <span></span> Jonli ro‘yxat
                 </div>
             </div>
+            <div class="filter-bar">
+                <input type="search" id="searchInput" class="form-control"
+                       placeholder="🔍 Ism, hudud yoki muammo bo'yicha qidirish...">
 
+                <select id="regionFilter" class="form-select">
+                    <option value="">Barcha hududlar</option>
+                </select>
+
+                <select id="categoryFilter" class="form-select">
+                    <option value="">Barcha muammolar</option>
+                </select>
+
+                <select id="statusFilter" class="form-select">
+                    <option value="">Barcha holatlar</option>
+                    <option value="Yangi">Yangi</option>
+                    <option value="Jarayonda">Jarayonda</option>
+                    <option value="Hal qilindi">Hal qilindi</option>
+                </select>
+
+                <button type="button" id="resetFilters" class="btn btn-reset">Tozalash</button>
+            </div>
+
+            <p class="result-count" id="resultCount"></p>
+            
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead>

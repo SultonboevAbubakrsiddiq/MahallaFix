@@ -773,3 +773,218 @@ body {
         transition-duration: .01ms !important;
     }
 }
+/* =====================================
+   FILTR PANELI
+===================================== */
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.filter-bar .form-control,
+.filter-bar .form-select {
+    height: 44px;
+    color: #42536e;
+    background-color: #f5f7fc;
+    border: 1px solid #e6ebf4;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.filter-bar .form-control:focus,
+.filter-bar .form-select:focus {
+    background-color: #fff;
+    border-color: #7fa6f4;
+    box-shadow: 0 0 0 3px rgba(40,100,232,.09);
+}
+
+.btn-reset {
+    height: 44px;
+    padding: 0 18px;
+    color: #53627b;
+    background: #eef2f8;
+    border: 1px solid #e1e7f1;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-reset:hover {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.result-count {
+    margin: 0 0 16px 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =====================================
+   AMALLAR TUGMALARI
+===================================== */
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table .btn-view {
+    padding: 8px 12px;
+    color: var(--primary);
+    background: #eaf1ff;
+    border: 1px solid #d9e5ff;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.table .btn-view:hover {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   MODAL OYNA
+===================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(11,23,43,.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(11,23,43,.35);
+    animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(18px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.modal-head h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.modal-close {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #7b8799;
+    background: #f1f4f9;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.modal-close:hover {
+    color: white;
+    background: #dc5261;
+}
+
+.modal-body {
+    padding: 8px 28px 26px;
+    overflow-y: auto;
+}
+
+.detail-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f3f8;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #98a4b7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.detail-image {
+    max-width: 100%;
+    border-radius: 14px;
+}
+
+@media (max-width: 1100px) {
+    .filter-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-bar #searchInput {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .row-actions {
+        flex-direction: column;
+    }
+
+    .modal-head,
+    .modal-body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
