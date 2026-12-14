@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MahallaFix — Hududingiz uchun raqamli yechim</title>
+    <meta name="theme-color" content="#f4f7ff">
+    <title>MahallaFix — Raqamli hudud boshqaruvi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -12,10 +17,11 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg bg-white py-3">
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold fs-3" href="#">
-                <span class="brand-icon">M</span> MahallaFix
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="brand-icon">M</span>
+                MahallaFix<span class="brand-dot">.</span>
             </a>
 
             <button class="navbar-toggler" type="button"
@@ -25,19 +31,11 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#about">Platforma</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#problems">Imkoniyatlar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Aloqa</a></li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#about">Loyiha haqida</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#problems">Muammolar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Aloqa</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#report" class="btn btn-primary px-4">
-                            Murojaat yuborish
-                        </a>
+                        <a href="#report" class="btn btn-primary nav-cta">Murojaat yuborish <span>↗</span></a>
                     </li>
                 </ul>
             </div>
@@ -46,47 +44,79 @@
 
     <!-- HERO -->
     <header class="hero">
-        <div class="container">
-            <div class="row align-items-center min-vh-75">
-                <div class="col-lg-7">
-                    <span class="hero-label">
-                        Raqamli mahalla • Rivojlangan hudud
-                    </span>
+        <div class="hero-glow glow-one"></div>
+        <div class="hero-glow glow-two"></div>
 
-                    <h1 class="display-3 fw-bold mt-4">
-                        Muammolarni birgalikda
-                        <span>hal qilamiz.</span>
+        <div class="container hero-container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <div class="hero-label">
+                        <span class="live-dot"></span>
+                        HUDUDLAR UCHUN RAQAMLI PLATFORMА
+                    </div>
+
+                    <h1>
+                        Yaxshi hudud
+                        <span>birgalikdagi</span>
+                        harakatdan boshlanadi.
                     </h1>
 
-                    <p class="lead text-secondary mt-4">
-                        MahallaFix — hududingizdagi muammolar haqida
-                        xabar berish va ularning hal etilishini
-                        kuzatish uchun yagona raqamli platforma.
+                    <p class="hero-description">
+                        MahallaFix — hududingizdagi muammolarni xabar qilish,
+                        murojaatlarning holatini kuzatish va ularning
+                        yechimini nazorat qilish uchun yagona platforma.
                     </p>
 
-                    <div class="d-flex gap-3 flex-wrap mt-4">
+                    <div class="hero-actions">
                         <a href="#report" class="btn btn-primary btn-lg">
-                            Murojaat yuborish →
+                            Murojaat yuborish <span>→</span>
                         </a>
+                        <a href="#about" class="btn btn-glass btn-lg">
+                            Platforma haqida
+                        </a>
+                    </div>
 
-                        <a href="#about" class="btn btn-outline-dark btn-lg">
-                            Batafsil ma'lumot
-                        </a>
+                    <div class="hero-trust">
+                        <div class="trust-icon">✓</div>
+                        <span>Shaffoflik. Tezkorlik. Natija.</span>
                     </div>
                 </div>
 
                 <div class="col-lg-5 mt-5 mt-lg-0">
-                    <div class="hero-card">
-                        <div class="hero-card-icon">🏙️</div>
-                        <h3>Yaxshi mahalla — yaxshi kelajak</h3>
-                        <p>
-                            Har bir murojaat — hududimizni
-                            yaxshilash sari yana bir qadam.
-                        </p>
-                        <div class="progress mt-4">
-                            <div class="progress-bar" style="width: 75%"></div>
+                    <div class="dashboard-preview">
+                        <div class="dashboard-top">
+                            <div>
+                                <span class="dashboard-caption">PLATFORMA MONITORINGI</span>
+                                <h5>Umumiy ko‘rsatkichlar</h5>
+                            </div>
+                            <div class="dashboard-status">
+                                <span></span> DEMO
+                            </div>
                         </div>
-                        <small>Raqamli rivojlanish sari</small>
+
+                        <div class="dashboard-main-icon">🏙️</div>
+                        <h3>Raqamli hudud</h3>
+                        <p>Muammolar va murojaatlarni yagona tizimda boshqarish.</p>
+
+                        <div class="dashboard-stats">
+                            <div class="mini-stat">
+                                <span>📨</span>
+                                <div><strong>01</strong><small>Yangi murojaat</small></div>
+                            </div>
+                            <div class="mini-stat">
+                                <span>⚙️</span>
+                                <div><strong>02</strong><small>Jarayonda</small></div>
+                            </div>
+                            <div class="mini-stat">
+                                <span>✓</span>
+                                <div><strong>03</strong><small>Hal qilingan</small></div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-footer">
+                            <span>MahallaFix monitoring tizimi</span>
+                            <span class="footer-indicator">● Demo ma'lumot</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -94,123 +124,154 @@
     </header>
 
     <!-- ABOUT -->
-    <section class="py-5" id="about">
-        <div class="container text-center">
-            <span class="text-primary fw-bold">MAHALLAFIX</span>
-            <h2 class="fw-bold mt-2">Platforma imkoniyatlari</h2>
+    <section class="section-space" id="about">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-label">PLATFORMA IMKONIYATLARI</span>
+                <h2>Muammodan yechimgacha<br>yagona tizim.</h2>
+                <p>Har bir murojaat nazoratda, har bir jarayon kuzatuvda.</p>
+            </div>
 
             <div class="row g-4 mt-4">
                 <div class="col-md-4">
                     <div class="feature-card">
-                        <div class="feature-icon">📝</div>
-                        <h5>Murojaat yuborish</h5>
-                        <p>Hududingizdagi muammolar haqida xabar bering.</p>
+                        <div class="feature-icon blue">✉</div>
+                        <h5>Onlayn murojaat</h5>
+                        <p>Fuqarolar hududdagi muammolar haqida istalgan vaqtda xabar berishi mumkin.</p>
+                        <span class="feature-number">01</span>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h5>Holatni kuzatish</h5>
-                        <p>Murojaatingiz qanday ko‘rib chiqilayotganini kuzating.</p>
+                        <div class="feature-icon purple">◎</div>
+                        <h5>Jarayon nazorati</h5>
+                        <p>Murojaatning ko‘rib chiqilish holati va o‘zgarishlarini kuzatish.</p>
+                        <span class="feature-number">02</span>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="feature-card">
-                        <div class="feature-icon">📊</div>
+                        <div class="feature-icon green">▥</div>
                         <h5>Ochiq statistika</h5>
-                        <p>Hududdagi muammolar va ularning holatini ko‘ring.</p>
+                        <p>Hudud muammolari va murojaatlar holati bo‘yicha umumiy ko‘rsatkichlar.</p>
+                        <span class="feature-number">03</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- PROBLEMS -->
+    <section class="problems-section section-space" id="problems">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-label">USTUVOR YO‘NALISHLAR</span>
+                <h2>Qaysi muammolarni<br>hal qilish mumkin?</h2>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-item"><span>🛣️</span><strong>Yo‘llar</strong><small>Yo‘l ta'miri va nosozliklar</small></div>
+                <div class="problem-item"><span>💡</span><strong>Yoritish</strong><small>Ko‘cha chiroqlari</small></div>
+                <div class="problem-item"><span>🗑️</span><strong>Tozalik</strong><small>Chiqindi va obodonlashtirish</small></div>
+                <div class="problem-item"><span>💧</span><strong>Suv ta'minoti</strong><small>Ichimlik suvi muammolari</small></div>
+            </div>
+        </div>
+    </section>
+
     <!-- REPORT -->
-    
-<!-- REPORT -->
-<section class="py-5 bg-light" id="report">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="text-primary fw-bold">ONLINE MUROJAAT</span>
-            <h2 class="fw-bold mt-2">Muammo haqida xabar bering</h2>
-            <p class="text-secondary">
-                Ma'lumotlarni to'ldiring va murojaatingizni yuboring.
-            </p>
-        </div>
+    <section class="report-section section-space" id="report">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-label">FUQAROLAR MUROJAATI</span>
+                <h2>Muammo haqida<br>bizga xabar bering.</h2>
+                <p>Ma'lumotlarni to‘ldiring. Murojaatingiz demo tizimga saqlanadi.</p>
+            </div>
 
-        <div class="report-form mx-auto">
-            <form id="reportForm">
-
-                <div class="mb-3">
-                    <label class="form-label">Ism va familiya</label>
-                    <input type="text" class="form-control"
-                        name="fullname" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Telefon raqam</label>
-                    <input type="tel" class="form-control"
-                        name="phone" placeholder="+998" required>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Viloyat</label>
-                        <input type="text" class="form-control"
-                            name="region" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Tuman</label>
-                        <input type="text" class="form-control"
-                            name="district" required>
+            <div class="report-form mx-auto">
+                <div class="form-heading">
+                    <div class="form-heading-icon">✎</div>
+                    <div>
+                        <h4>Yangi murojaat</h4>
+                        <p>Barcha maydonlarni to‘ldiring</p>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Mahalla nomi</label>
-                    <input type="text" class="form-control"
-                        name="mahalla" required>
+                <form id="reportForm">
+                    <div class="mb-3">
+                        <label class="form-label">Ism va familiya</label>
+                        <input type="text" class="form-control" name="fullname" placeholder="Ismingizni kiriting" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Telefon raqam</label>
+                        <input type="tel" class="form-control" name="phone" placeholder="+998 90 123 45 67" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Viloyat</label>
+                            <input type="text" class="form-control" name="region" placeholder="Viloyat nomi" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tuman</label>
+                            <input type="text" class="form-control" name="district" placeholder="Tuman nomi" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mahalla nomi</label>
+                        <input type="text" class="form-control" name="mahalla" placeholder="Mahalla nomi" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Muammo turi</label>
+                        <select class="form-select" name="category" required>
+                            <option value="">Muammo turini tanlang</option>
+                            <option>Yo‘l muammosi</option>
+                            <option>Ko‘cha chiroqlari</option>
+                            <option>Chiqindilar</option>
+                            <option>Ichimlik suvi</option>
+                            <option>Boshqa</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Muammo tavsifi</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Muammo haqida batafsil yozing..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        Murojaatni yuborish <span>→</span>
+                    </button>
+                </form>
+
+                <div id="result" class="mt-4"></div>
+
+                <div class="form-security">
+                    <span>🔒</span> Demo loyiha — haqiqiy murojaat yuborish tizimiga ulanmagan.
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Muammo turi</label>
-                    <select class="form-select" name="category" required>
-                        <option value="">Tanlang</option>
-                        <option>Yo'l muammosi</option>
-                        <option>Ko'cha chiroqlari</option>
-                        <option>Chiqindilar</option>
-                        <option>Ichimlik suvi</option>
-                        <option>Boshqa</option>
-                    </select>
-                </div>
-
-                <div class="mb-4">
-                    <label class="form-label">Muammo tavsifi</label>
-                    <textarea class="form-control" name="description"
-                        rows="4" required></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-lg w-100">
-                    Murojaatni yuborish
-                </button>
-
-            </form>
-
-            <div id="result" class="mt-4"></div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-
-    <footer class="py-4 text-center" id="contact">
-        <h5 class="fw-bold">MahallaFix</h5>
-        <p class="text-secondary mb-0">
-            Muammolarni birgalikda hal qilamiz.
-        </p>
-        <small>© 2026 MahallaFix. Demo loyiha.</small>
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a class="navbar-brand fw-bold" href="#">
+                        <span class="brand-icon">M</span> MahallaFix<span class="brand-dot">.</span>
+                    </a>
+                    <p>Muammo haqida xabar berish emas,<br>uning yechimini kuzatish!</p>
+                </div>
+                <div class="footer-note">
+                    <span>RAQAMLI HUDUD • 2026</span>
+                    <small>© 2026 MahallaFix. Demo loyiha.</small>
+                </div>
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
