@@ -128,17 +128,82 @@
     </section>
 
     <!-- REPORT -->
-    <section class="py-5 bg-light" id="report">
-        <div class="container text-center">
-            <h2 class="fw-bold">Muammongiz bormi?</h2>
+    
+<!-- REPORT -->
+<section class="py-5 bg-light" id="report">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-bold">ONLINE MUROJAAT</span>
+            <h2 class="fw-bold mt-2">Muammo haqida xabar bering</h2>
             <p class="text-secondary">
-                Murojaatingizni platforma orqali yuboring.
+                Ma'lumotlarni to'ldiring va murojaatingizni yuboring.
             </p>
-            <button class="btn btn-primary btn-lg" onclick="showReport()">
-                Murojaat yuborish
-            </button>
         </div>
-    </section>
+
+        <div class="report-form mx-auto">
+            <form id="reportForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Ism va familiya</label>
+                    <input type="text" class="form-control"
+                        name="fullname" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Telefon raqam</label>
+                    <input type="tel" class="form-control"
+                        name="phone" placeholder="+998" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Viloyat</label>
+                        <input type="text" class="form-control"
+                            name="region" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tuman</label>
+                        <input type="text" class="form-control"
+                            name="district" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mahalla nomi</label>
+                    <input type="text" class="form-control"
+                        name="mahalla" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Muammo turi</label>
+                    <select class="form-select" name="category" required>
+                        <option value="">Tanlang</option>
+                        <option>Yo'l muammosi</option>
+                        <option>Ko'cha chiroqlari</option>
+                        <option>Chiqindilar</option>
+                        <option>Ichimlik suvi</option>
+                        <option>Boshqa</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Muammo tavsifi</label>
+                    <textarea class="form-control" name="description"
+                        rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    Murojaatni yuborish
+                </button>
+
+            </form>
+
+            <div id="result" class="mt-4"></div>
+        </div>
+    </div>
+</section>
+
 
     <footer class="py-4 text-center" id="contact">
         <h5 class="fw-bold">MahallaFix</h5>
