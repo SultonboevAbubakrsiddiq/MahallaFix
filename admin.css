@@ -988,3 +988,166 @@ body {
         padding-right: 20px;
     }
 }
+/* =====================================
+   GRAFIKLAR
+===================================== */
+
+.charts-section {
+    margin-top: 40px;
+}
+
+.chart-card {
+    height: 100%;
+    padding: 26px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.chart-card h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.chart-card > p {
+    margin: 7px 0 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Doira diagramma */
+
+.donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.donut {
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+}
+
+.donut svg {
+    width: 100%;
+    height: 100%;
+}
+
+.donut-number {
+    fill: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.donut-caption {
+    fill: #98a4b7;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.chart-legend {
+    flex: 1;
+    min-width: 170px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf1f7;
+    font-size: 12px;
+}
+
+.chart-legend li:last-child {
+    border-bottom: none;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-name {
+    color: #53627b;
+    font-weight: 600;
+}
+
+.chart-legend strong {
+    margin-left: auto;
+    color: var(--navy);
+    font-size: 11px;
+}
+
+/* Ustunli grafik */
+
+.bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 30px;
+    align-items: center;
+    gap: 14px;
+}
+
+.bar-label {
+    overflow: hidden;
+    color: #53627b;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-track {
+    height: 12px;
+    overflow: hidden;
+    background: #eef2f8;
+    border-radius: 20px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#4b8cff,#2864e8);
+    border-radius: 20px;
+    transition: width .6s ease;
+}
+
+.bar-value {
+    color: var(--navy);
+    font-size: 12px;
+    text-align: right;
+}
+
+.chart-empty {
+    margin: 30px 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .bar-row {
+        grid-template-columns: 90px 1fr 26px;
+        gap: 10px;
+    }
+
+    .donut {
+        margin: 0 auto;
+    }
+}

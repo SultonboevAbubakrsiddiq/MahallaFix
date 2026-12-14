@@ -1,3 +1,9 @@
+const STATUS_COLORS = {
+    "Yangi": "#f0a32e",
+    "Jarayonda": "#8958d7",
+    "Hal qilindi": "#22b879"
+};
+
 const reportList = document.getElementById("reportList");
 
 const searchInput = document.getElementById("searchInput");
@@ -154,6 +160,145 @@ document.addEventListener("keydown", event => {
     }
 });
 
+/* ---------- Grafiklar ---------- */
+
+function renderStatusChart(reports) {
+    const donut = document.getElementById("statusDonut");
+    const legend = document.getElementById("statusLegend");
+
+    donut.replaceChildren();
+    legend.replaceChildren();
+
+    const statuses = Object.keys(STATUS_COLORS);
+    const counts = statuses.map(s =>
+        reports.filter(r => (r.status || "Yangi") === s).length
+    );
+    const total = reports.length;
+
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 120 120");
+
+    const radius = 48;
+    const circumference = 2 * Math.PI * radius;
+
+    function makeCircle(color, length, offset) {
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", "60");
+        c.setAttribute("cy", "60");
+        c.setAttribute("r", radius);
+        c.setAttribute("fill", "none");
+        c.setAttribute("stroke", color);
+        c.setAttribute("stroke-width", "14");
+        c.setAttribute("stroke-dasharray", length + " " + (circumference - length));
+        c.setAttribute("stroke-dashoffset", -offset);
+        c.setAttribute("transform", "rotate(-90 60 60)");
+        return c;
+    }
+
+    svg.appendChild(makeCircle("#eef2f8", circumference, 0));
+
+    let offset = 0;
+
+    if (total > 0) {
+        counts.forEach((count, i) => {
+            if (count === 0) {
+                return;
+            }
+
+            const length = (count / total) * circumference;
+            svg.appendChild(makeCircle(STATUS_COLORS[statuses[i]], length, offset));
+            offset += length;
+        });
+    }
+
+    const number = document.createElementNS(ns, "text");
+    number.setAttribute("x", "60");
+    number.setAttribute("y", "62");
+    number.setAttribute("text-anchor", "middle");
+    number.setAttribute("class", "donut-number");
+    number.textContent = total;
+
+    const caption = document.createElementNS(ns, "text");
+    caption.setAttribute("x", "60");
+    caption.setAttribute("y", "77");
+    caption.setAttribute("text-anchor", "middle");
+    caption.setAttribute("class", "donut-caption");
+    caption.textContent = "murojaat";
+
+    svg.append(number, caption);
+    donut.appendChild(svg);
+
+    statuses.forEach((status, i) => {
+        const li = document.createElement("li");
+
+        const dot = document.createElement("span");
+        dot.className = "legend-dot";
+        dot.style.background = STATUS_COLORS[status];
+
+        const name = document.createElement("span");
+        name.className = "legend-name";
+        name.textContent = status;
+
+        const value = document.createElement("strong");
+        const percent = total ? Math.round((counts[i] / total) * 100) : 0;
+        value.textContent = counts[i] + " (" + percent + "%)";
+
+        li.append(dot, name, value);
+        legend.appendChild(li);
+    });
+}
+
+function renderRegionChart(reports) {
+    const box = document.getElementById("regionBars");
+    box.replaceChildren();
+
+    const counts = {};
+
+    reports.forEach(r => {
+        const region = r.region || "Noma'lum";
+        counts[region] = (counts[region] || 0) + 1;
+    });
+
+    const top = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6);
+
+    if (top.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "chart-empty";
+        empty.textContent = "Ma'lumot yo'q. Murojaatlar kelganda grafik shu yerda chiqadi.";
+        box.appendChild(empty);
+        return;
+    }
+
+    const max = top[0][1];
+
+    top.forEach(([region, count]) => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+
+        const label = document.createElement("span");
+        label.className = "bar-label";
+        label.textContent = region;
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        fill.style.width = (count / max) * 100 + "%";
+        track.appendChild(fill);
+
+        const value = document.createElement("strong");
+        value.className = "bar-value";
+        value.textContent = count;
+
+        row.append(label, track, value);
+        box.appendChild(row);
+    });
+}
+
 /* ---------- Asosiy chizish ---------- */
 
 function renderDashboard() {
@@ -173,6 +318,12 @@ function renderDashboard() {
 
     fillSelect(regionFilter, reports.map(r => r.region), "Barcha hududlar");
     fillSelect(categoryFilter, reports.map(r => r.category), "Barcha muammolar");
+
+        fillSelect(regionFilter, reports.map(r => r.region), "Barcha hududlar");
+    fillSelect(categoryFilter, reports.map(r => r.category), "Barcha muammolar");
+
+    renderStatusChart(reports);
+    renderRegionChart(reports);
 
     const filtered = getFilteredReports(reports);
 
