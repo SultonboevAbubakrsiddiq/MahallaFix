@@ -1151,3 +1151,23 @@ body {
         margin: 0 auto;
     }
 }
+/* CHIQISH TUGMASI */
+
+.logout-btn {
+    padding: 10px 16px;
+    color: #c53a49;
+    background: #fff0f1;
+    border: 1px solid #ffe1e4;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.logout-btn:hover {
+    color: white;
+    background: #dc5261;
+    border-color: #dc5261;
+}
