@@ -17,33 +17,45 @@ const detailModal = document.getElementById("detailModal");
 const modalTitle = document.getElementById("modalTitle");
 const modalBody = document.getElementById("modalBody");
 
+const FIELD_ORDER = [
+    "id", "fullname", "phone", "region", "district", "mahalla",
+    "category", "description", "status", "created_at"
+];
+
 const FIELD_LABELS = {
     id: "ID",
     fullname: "F.I.SH",
+    phone: "Telefon",
     region: "Viloyat",
     district: "Tuman",
+    mahalla: "Mahalla",
     category: "Muammo turi",
-    status: "Holati",
-    phone: "Telefon",
-    address: "Manzil",
     description: "Tavsif",
-    message: "Xabar",
-    date: "Sana"
+    status: "Holati",
+    created_at: "Yuborilgan vaqt"
 };
 
-/* ---------- Ma'lumot bilan ishlash ---------- */
+let allReports = [];
+let loaded = false;
 
-function getReports() {
-    return JSON.parse(
-        localStorage.getItem("mahallaReports")
-    ) || [];
+/* ---------- Ma'lumot bilan ishlash (Supabase) ---------- */
+
+function formatId(id) {
+    return "MF-" + id;
 }
 
-function saveReports(reports) {
-    localStorage.setItem(
-        "mahallaReports",
-        JSON.stringify(reports)
-    );
+async function loadReports() {
+    try {
+        allReports = await sb("reports?select=*&order=created_at.desc") || [];
+        loaded = true;
+    } catch (error) {
+        console.error(error);
+        resultCount.textContent =
+            "Ma'lumotlarni yuklab bo'lmadi. Internetni tekshiring.";
+        return;
+    }
+
+    renderDashboard();
 }
 
 function createCell(value) {
@@ -59,10 +71,10 @@ function matchesSearch(report, query) {
         return true;
     }
 
-    const text = Object.values(report)
-        .filter(v => typeof v === "string" || typeof v === "number")
-        .filter(v => !String(v).startsWith("data:"))
-        .join(" ")
+    const text = (formatId(report.id) + " " +
+        Object.values(report)
+            .filter(v => typeof v === "string" || typeof v === "number")
+            .join(" "))
         .toLowerCase();
 
     return text.includes(query);
@@ -103,10 +115,12 @@ function fillSelect(select, values, placeholder) {
 /* ---------- Modal oyna ---------- */
 
 function openModal(report) {
-    modalTitle.textContent = "Murojaat #" + (report.id ?? "-");
+    modalTitle.textContent = "Murojaat " + formatId(report.id);
     modalBody.replaceChildren();
 
-    Object.entries(report).forEach(([key, value]) => {
+    FIELD_ORDER.forEach(key => {
+        const value = report[key];
+
         if (value === null || value === undefined || value === "") {
             return;
         }
@@ -121,14 +135,10 @@ function openModal(report) {
         const content = document.createElement("div");
         content.className = "detail-value";
 
-        if (typeof value === "string" && value.startsWith("data:image")) {
-            const img = document.createElement("img");
-            img.src = value;
-            img.alt = "Murojaat rasmi";
-            img.className = "detail-image";
-            content.appendChild(img);
-        } else if (typeof value === "object") {
-            content.textContent = JSON.stringify(value);
+        if (key === "id") {
+            content.textContent = formatId(value);
+        } else if (key === "created_at") {
+            content.textContent = new Date(value).toLocaleString("uz-UZ");
         } else {
             content.textContent = value;
         }
@@ -302,13 +312,13 @@ function renderRegionChart(reports) {
 /* ---------- Asosiy chizish ---------- */
 
 function renderDashboard() {
-    const reports = getReports();
+    const reports = allReports;
 
     document.getElementById("total").textContent =
         reports.length;
 
     document.getElementById("newCount").textContent =
-        reports.filter(r => r.status === "Yangi").length;
+        reports.filter(r => (r.status || "Yangi") === "Yangi").length;
 
     document.getElementById("processCount").textContent =
         reports.filter(r => r.status === "Jarayonda").length;
@@ -319,9 +329,6 @@ function renderDashboard() {
     fillSelect(regionFilter, reports.map(r => r.region), "Barcha hududlar");
     fillSelect(categoryFilter, reports.map(r => r.category), "Barcha muammolar");
 
-        fillSelect(regionFilter, reports.map(r => r.region), "Barcha hududlar");
-    fillSelect(categoryFilter, reports.map(r => r.category), "Barcha muammolar");
-
     renderStatusChart(reports);
     renderRegionChart(reports);
 
@@ -330,7 +337,7 @@ function renderDashboard() {
     reportList.replaceChildren();
 
     document.getElementById("emptyMessage").hidden =
-        reports.length > 0;
+        !loaded || reports.length > 0;
 
     document.getElementById("noResults").hidden =
         reports.length === 0 || filtered.length > 0;
@@ -343,7 +350,7 @@ function renderDashboard() {
         const tr = document.createElement("tr");
 
         tr.append(
-            createCell(report.id),
+            createCell(formatId(report.id)),
             createCell(report.fullname),
             createCell(report.region + ", " + report.district),
             createCell(report.category)
@@ -363,15 +370,22 @@ function renderDashboard() {
 
         select.value = report.status || "Yangi";
 
-        select.addEventListener("change", () => {
-            const updated = getReports();
-            const target = updated.find(r => r.id === report.id);
+        select.addEventListener("change", async () => {
+            select.disabled = true;
 
-            if (target) {
-                target.status = select.value;
-                saveReports(updated);
-                renderDashboard();
+            try {
+                await sb("reports?id=eq." + report.id, {
+                    method: "PATCH",
+                    body: JSON.stringify({ status: select.value })
+                });
+
+                report.status = select.value;
+            } catch (error) {
+                console.error(error);
+                alert("Holatni o'zgartirib bo'lmadi. Qayta urinib ko'ring.");
             }
+
+            renderDashboard();
         });
 
         statusCell.appendChild(select);
@@ -392,16 +406,21 @@ function renderDashboard() {
         deleteButton.textContent = "O'chirish";
         deleteButton.className = "btn btn-danger btn-sm";
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", async () => {
             if (!confirm("Murojaatni o'chirmoqchimisiz?")) {
                 return;
             }
 
-            const updated = getReports().filter(
-                r => r.id !== report.id
-            );
+            deleteButton.disabled = true;
 
-            saveReports(updated);
+            try {
+                await sb("reports?id=eq." + report.id, { method: "DELETE" });
+                allReports = allReports.filter(r => r.id !== report.id);
+            } catch (error) {
+                console.error(error);
+                alert("O'chirib bo'lmadi. Qayta urinib ko'ring.");
+            }
+
             renderDashboard();
         });
 
@@ -428,4 +447,18 @@ resetButton.addEventListener("click", () => {
     renderDashboard();
 });
 
-renderDashboard();
+/* ---------- Ishga tushirish ---------- */
+
+loadReports();
+
+/* Har 20 soniyada yangi murojaatlarni avtomatik olib turadi */
+setInterval(() => {
+    const busy =
+        document.hidden ||
+        !detailModal.hidden ||
+        (document.activeElement && document.activeElement.tagName === "SELECT");
+
+    if (!busy) {
+        loadReports();
+    }
+}, 20000);
