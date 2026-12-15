@@ -429,10 +429,3 @@ resetButton.addEventListener("click", () => {
 });
 
 renderDashboard();
-
-/* ---------- Chiqish ---------- */
-
-document.getElementById("logoutBtn").addEventListener("click", () => {
-    sessionStorage.removeItem("mahallaAdminAuth");
-    location.replace("login.html");
-});
